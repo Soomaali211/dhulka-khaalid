@@ -1,0 +1,20 @@
+<!doctype html><html lang="so"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><title>Dhulka Khaalid</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>html,body{margin:0;height:100%;font-family:system-ui,sans-serif}body{display:flex;flex-direction:column;height:100dvh}#m{flex:1}
+.b{padding:10px 14px calc(10px + env(safe-area-inset-bottom));color:#0f172a;background:#fff}h1{font-size:18px;margin:0 0 2px}p{margin:0 0 8px;font-size:14px}
+a.n{display:block;text-align:center;background:#1d4ed8;color:#fff;padding:12px;border-radius:8px;text-decoration:none;font-weight:600}
+.l{background:none;border:0;box-shadow:none;font-weight:700;color:#fff;text-shadow:0 0 3px #000}.l:before{display:none}</style></head><body>
+<div id="m"></div><div class="b"><h1>Dhulka Khaalid</h1><p>Cabbir: ~200 m × 50 m · Bed: ~9,977 m²<br>10.394484, 44.382173</p>
+<a class="n" href="https://www.google.com/maps/dir/?api=1&destination=10.394484,44.382173">Jihada i tus</a></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script><script>
+const r=[[10.3953909,44.3819647],[10.3935927,44.3819235],[10.3935749,44.3823811],[10.3953761,44.3824217]];
+const m=L.map('m');
+const s=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:20,maxNativeZoom:17,attribution:'Imagery © Esri'}).addTo(m);
+const o=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:20,maxNativeZoom:19,attribution:'© OpenStreetMap'});
+L.control.layers({'Satellite':s,'Khariidad':o}).addTo(m);
+const p=L.polygon(r,{color:'#ff2222',weight:3,fillOpacity:.2}).addTo(m);
+m.fitBounds(p.getBounds(),{padding:[30,30]});
+['200 m','50 m','200 m','50 m'].forEach((t,i)=>{const a=r[i],b=r[(i+1)%4];L.tooltip({permanent:true,direction:'center',className:'l'}).setLatLng([(a[0]+b[0])/2,(a[1]+b[1])/2]).setContent(t).addTo(m)});
+</script></body></html>
