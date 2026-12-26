@@ -1,0 +1,23 @@
+<!doctype html><html lang="so"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><title>Dhulka Khaalid</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>html,body{margin:0;height:100%;font-family:system-ui,sans-serif}body{display:flex;flex-direction:column;height:100dvh}#m{flex:1}
+.b{padding:10px 14px calc(10px + env(safe-area-inset-bottom));color:#0f172a;background:#fff}h1{font-size:18px;margin:0 0 2px}p{margin:0 0 8px;font-size:14px}
+a.n{display:block;text-align:center;background:#1d4ed8;color:#fff;padding:12px;border-radius:8px;text-decoration:none;font-weight:600}
+.l{background:none;border:0;box-shadow:none;font-weight:700;color:#fff;text-shadow:0 0 3px #000}.l:before{display:none}</style></head><body>
+<div id="m"></div><div class="b"><p><b>Owner:</b> Khalid Ali Finkar<br><b>ID Property:</b> M/08<br><b>Cabirka:</b> 100 × 50 m + 100 × 50 m</p>
+<a class="n" href="https://www.google.com/maps/search/?api=1&query=99VJ%2BQVV%20Bulo%20Har">Ku fur Google Maps</a></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script><script>
+const r=[[10.3953909,44.3819647],[10.3935927,44.3819235],[10.3935749,44.3823811],[10.3953761,44.3824217]];
+const m=L.map('m');
+const s=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:20,maxNativeZoom:17,attribution:'Imagery © Esri'}).addTo(m);
+const o=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:20,maxNativeZoom:19,attribution:'© OpenStreetMap'});
+L.control.layers({'Satellite':s,'Khariidad':o}).addTo(m);
+const A=[[10.3953909, 44.3819647], [10.3944871, 44.381944], [10.3944723, 44.3824013], [10.3953761, 44.3824217]],B=[[10.3944871, 44.381944], [10.3935927, 44.3819235], [10.3935749, 44.3823811], [10.3944723, 44.3824013]];
+L.polygon(A,{color:'#ff2222',weight:3,fillOpacity:.25}).addTo(m);
+L.polygon(B,{color:'#f59e0b',weight:3,fillOpacity:.2,dashArray:'8 6'}).addTo(m);
+m.fitBounds(L.latLngBounds(r),{padding:[30,30]});
+const t=(a,b,x)=>L.tooltip({permanent:true,direction:'center',className:'l'}).setLatLng([(a[0]+b[0])/2,(a[1]+b[1])/2]).setContent(x).addTo(m);
+t(A[3],A[0],'50 m');t(A[0],A[1],'100 m');t(A[2],A[3],'100 m');t(B[0],B[1],'100 m');t(B[2],B[3],'100 m');t(B[1],B[2],'50 m');
+</script></body></html>
